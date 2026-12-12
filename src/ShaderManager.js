@@ -1,4 +1,7 @@
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
+
+import spriteVert from './shaders/sprite.vert.js';
+import spriteFrag from './shaders/sprite.frag.js';
 
 
 class ShaderManager {
@@ -63,8 +66,8 @@ class ShaderManager {
 
         const definesText = `${defines.join('\n')}\n`;
 
-        const vsFullText = definesText + require('./shaders/sprite.vert.js');
-        const fsFullText = definesText + require('./shaders/sprite.frag.js');
+        const vsFullText = definesText + spriteVert;
+        const fsFullText = definesText + spriteFrag;
 
         let errorMessage = null;
         const onError = newError => {
@@ -197,4 +200,4 @@ ShaderManager.DRAW_MODE = {
     background: 'background'
 };
 
-module.exports = ShaderManager;
+export default ShaderManager;

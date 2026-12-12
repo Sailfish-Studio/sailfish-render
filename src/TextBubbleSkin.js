@@ -1,7 +1,7 @@
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
 
-const CanvasMeasurementProvider = require('./util/canvas-measurement-provider');
-const Skin = require('./Skin');
+import CanvasMeasurementProvider from './util/canvas-measurement-provider';
+import Skin from './Skin';
 
 const DEFAULT_BUBBLE_STYLE = {
     maxLineWidth: 170, // Maximum width, in Scratch pixels, of a single line of text
@@ -298,4 +298,4 @@ class TextBubbleSkin extends Skin {
     }
 }
 
-module.exports = TextBubbleSkin;
+export default TextBubbleSkin;

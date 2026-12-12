@@ -1,10 +1,10 @@
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
 
-const Rectangle = require('./Rectangle');
-const RenderConstants = require('./RenderConstants');
-const ShaderManager = require('./ShaderManager');
-const EffectTransform = require('./EffectTransform');
-const log = require('./util/log');
+import Rectangle from './Rectangle';
+import RenderConstants from './RenderConstants';
+import ShaderManager from './ShaderManager';
+import EffectTransform from './EffectTransform';
+import log from './util/log';
 
 /**
  * An internal workspace for calculating texture locations from world vectors
@@ -748,4 +748,4 @@ class Drawable {
     }
 }
 
-module.exports = Drawable;
+export default Drawable;

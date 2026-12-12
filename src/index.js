@@ -1,7 +1,7 @@
-const RenderWebGL = require('./RenderWebGL');
+import RenderWebGL from './RenderWebGL';
 
 /**
  * Export for NPM & Node.js
  * @type {RenderWebGL}
  */
-module.exports = RenderWebGL;
+export default RenderWebGL;

@@ -1,4 +1,4 @@
-const nanolog = require('@turbowarp/nanolog');
+import nanolog from '@sailfish/nanolog';
 nanolog.enable();
 
-module.exports = nanolog('@sailfish/render');
+export default nanolog('sailfish-render');

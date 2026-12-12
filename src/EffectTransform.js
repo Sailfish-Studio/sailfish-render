@@ -4,10 +4,10 @@
  * representing how the shaders apply effects.
  */
 
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
 
-const {rgbToHsv, hsvToRgb} = require('./util/color-conversions');
-const ShaderManager = require('./ShaderManager');
+import {rgbToHsv, hsvToRgb} from './util/color-conversions';
+import ShaderManager from './ShaderManager';
 
 /**
  * A texture coordinate is between 0 and 1. 0.5 is the center position.
@@ -194,4 +194,4 @@ class EffectTransform {
     }
 }
 
-module.exports = EffectTransform;
+export default EffectTransform;
