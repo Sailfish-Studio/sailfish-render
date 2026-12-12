@@ -1,4 +1,4 @@
-import twgl from 'twgl.js';
+import * as twgl from 'twgl.js';
 
 import Rectangle from './Rectangle';
 import RenderConstants from './RenderConstants';
@@ -526,7 +526,7 @@ class Drawable {
      * This function applies the transform matrix to the known convex hull,
      * and then finds the minimum box along the axes.
      * Before calling this, ensure the renderer has updated convex hull points.
-     * @param {?Rectangle} result optional destination for bounds calculation
+     * @param {Rectangle} [result] optional destination for bounds calculation
      * @return {!Rectangle} Bounds for a tight box around the Drawable.
      */
     getBounds (result) {
@@ -547,7 +547,7 @@ class Drawable {
      * Get the precise bounds for the upper 8px slice of the Drawable.
      * Used for calculating where to position a text bubble.
      * Before calling this, ensure the renderer has updated convex hull points.
-     * @param {?Rectangle} result optional destination for bounds calculation
+     * @param {Rectangle} [result] optional destination for bounds calculation
      * @return {!Rectangle} Bounds for a tight box around a slice of the Drawable.
      */
     getBoundsForBubble (result) {
@@ -574,7 +574,7 @@ class Drawable {
      * which is tightly snapped to account for a Drawable's transparent regions.
      * `getAABB` returns a much less accurate bounding box, but will be much
      * faster to calculate so may be desired for quick checks/optimizations.
-     * @param {?Rectangle} result optional destination for bounds calculation
+     * @param {Rectangle} [result] optional destination for bounds calculation
      * @return {!Rectangle} Rough axis-aligned bounding box for Drawable.
      */
     getAABB (result) {
@@ -591,7 +591,7 @@ class Drawable {
      * Return the best Drawable bounds possible without performing graphics queries.
      * I.e., returns the tight bounding box when the convex hull points are already
      * known, but otherwise return the rough AABB of the Drawable.
-     * @param {?Rectangle} result optional destination for bounds calculation
+     * @param {Rectangle} [result] optional destination for bounds calculation
      * @return {!Rectangle} Bounds for the Drawable.
      */
     getFastBounds (result) {

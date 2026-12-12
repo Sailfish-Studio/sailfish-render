@@ -4,7 +4,7 @@
  * representing how the shaders apply effects.
  */
 
-import twgl from 'twgl.js';
+import * as twgl from 'twgl.js';
 
 import {rgbToHsv, hsvToRgb} from './util/color-conversions';
 import ShaderManager from './ShaderManager';

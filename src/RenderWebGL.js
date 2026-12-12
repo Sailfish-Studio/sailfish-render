@@ -1,7 +1,7 @@
 import EventEmitter from 'events';
 
 import hull from '@sailfish/ancient-hull.js';
-import twgl from 'twgl.js';
+import * as twgl from 'twgl.js';
 
 import SVGRenderer from '@sailfish/svg';
 import Skin from './Skin';

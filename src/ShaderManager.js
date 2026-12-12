@@ -1,4 +1,4 @@
-import twgl from 'twgl.js';
+import * as twgl from 'twgl.js';
 
 import spriteVert from './shaders/sprite.vert.js';
 import spriteFrag from './shaders/sprite.frag.js';

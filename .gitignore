@@ -12,9 +12,5 @@ npm-*
 # IDEA
 /.idea
 
-# Build
-/dist/node
-/playground
-
 # Act
 .secrets

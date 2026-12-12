@@ -1,17 +1,14 @@
 /**
- * Converts an RGB color value to HSV. Conversion formula
- * adapted from http://lolengine.net/blog/2013/01/13/fast-rgb-to-hsv.
- * Assumes r, g, and b are in the range [0, 255] and
- * returns h, s, and v in the range [0, 1].
+ * Converts an RGB color value to HSV. Conversion formula adapted from
+ * http://lolengine.net/blog/2013/01/13/fast-rgb-to-hsv.
+ * Assumes r, g, and b are in the range [0, 255] and returns h, s, and v in
+ * the range [0, 1].
  *
- * @param   {Array<number>} rgb   The RGB color value
- * @param   {number}        rgb.r The red color value
- * @param   {number}        rgb.g The green color value
- * @param   {number}        rgb.b The blue color value
- * @param   {Array<number>} dst   The array to store the HSV values in
- * @return  {Array<number>}       The `dst` array passed in
+ * @param rgb - The RGB color value
+ * @param dst - The array to store the HSV values in
+ * @returns the `dst` array passed in
  */
-const rgbToHsv = ([r, g, b], dst) => {
+const rgbToHsv = ([r, g, b]: readonly [number, number, number], dst: number[]): number[] => {
     let K = 0.0;
 
     r /= 255;
@@ -48,19 +45,19 @@ const rgbToHsv = ([r, g, b], dst) => {
 };
 
 /**
- * Converts an HSV color value to RGB. Conversion formula
- * adapted from https://gist.github.com/mjackson/5311256.
- * Assumes h, s, and v are contained in the set [0, 1] and
- * returns r, g, and b in the set [0, 255].
+ * Converts an HSV color value to RGB. Conversion formula adapted from
+ * https://gist.github.com/mjackson/5311256.
+ * Assumes h, s, and v are contained in the set [0, 1] and returns r, g, and b
+ * in the set [0, 255].
  *
- * @param   {Array<number>}                hsv The HSV color value
- * @param   {number}                       hsv.h     The hue
- * @param   {number}                       hsv.s     The saturation
- * @param   {number}                       hsv.v     The value
- * @param   {Uint8Array|Uint8ClampedArray} dst The array to store the RGB values in
- * @return  {Uint8Array|Uint8ClampedArray}     The `dst` array passed in
+ * @param hsv - The HSV color value
+ * @param dst - The array to store the RGB values in
+ * @returns the `dst` array passed in
  */
-const hsvToRgb = ([h, s, v], dst) => {
+const hsvToRgb = (
+    [h, s, v]: readonly [number, number, number],
+    dst: Uint8Array | Uint8ClampedArray
+): Uint8Array | Uint8ClampedArray => {
     if (s === 0) {
         dst[0] = dst[1] = dst[2] = (v * 255) + 0.5;
         return dst;
