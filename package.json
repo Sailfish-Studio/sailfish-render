@@ -33,14 +33,14 @@
     "vite": "^8.4.2"
   },
   "dependencies": {
-    "@sailfish/storage": "workspace:*",
-    "@sailfish/svg": "workspace:*",
+    "@sailfish/storage": "github:Sailfish-Studio/sailfish-storage#master",
+    "@sailfish/svg": "github:Sailfish-Studio/sailfish-svg#master",
     "grapheme-breaker": "0.3.2",
     "linebreak": "0.3.0",
     "twgl.js": "4.4.0",
     "events": "^3.3.0",
-    "@sailfish/nanolog": "workspace:*",
-    "@sailfish/ancient-hull.js": "workspace:*"
+    "@sailfish/nanolog": "github:Sailfish-Studio/sailfish-nanolog#main",
+    "@sailfish/ancient-hull.js": "github:Sailfish-Studio/sailfish-ancient-hull#main"
   },
   "private": true,
   "packageManager": "bun@1.4.5",
