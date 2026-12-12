@@ -1,7 +1,7 @@
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
 
-const RenderConstants = require('./RenderConstants');
-const Silhouette = require('./Silhouette');
+import RenderConstants from './RenderConstants';
+import Silhouette from './Silhouette';
 
 class Skin {
     /**
@@ -243,4 +243,4 @@ class Skin {
 
 }
 
-module.exports = Skin;
+export default Skin;

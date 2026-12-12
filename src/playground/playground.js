@@ -1,5 +1,5 @@
-const ScratchRender = require('../RenderWebGL');
-const getMousePosition = require('./getMousePosition');
+import ScratchRender from '../RenderWebGL';
+import getMousePosition from './getMousePosition';
 
 const canvas = document.getElementById('scratch-stage');
 let fudge = 90;

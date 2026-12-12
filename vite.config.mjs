@@ -11,7 +11,7 @@ export default defineConfig({
             fileName: (format) => 'render.' + (format === 'es' ? 'mjs' : 'cjs')
         },
         rollupOptions: {
-            external: ["@sailfish/storage","@sailfish/svg","@turbowarp/ancient-hull.js","@turbowarp/nanolog","grapheme-breaker","linebreak","twgl.js"]
+            external: ["@sailfish/storage","@sailfish/svg","@sailfish/ancient-hull.js","@sailfish/nanolog","grapheme-breaker","linebreak","twgl.js"]
         }
     }
 });

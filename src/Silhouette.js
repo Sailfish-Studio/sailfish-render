@@ -277,4 +277,4 @@ class Silhouette {
     }
 }
 
-module.exports = Silhouette;
+export default Silhouette;

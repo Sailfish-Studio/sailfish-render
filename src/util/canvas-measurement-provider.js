@@ -45,4 +45,4 @@ class CanvasMeasurementProvider {
     }
 }
 
-module.exports = CanvasMeasurementProvider;
+export default CanvasMeasurementProvider;

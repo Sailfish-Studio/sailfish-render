@@ -94,4 +94,5 @@ const hsvToRgb = ([h, s, v], dst) => {
     return dst;
 };
 
-module.exports = {rgbToHsv, hsvToRgb};
+export {rgbToHsv, hsvToRgb};
+export default {rgbToHsv, hsvToRgb};

@@ -34,4 +34,4 @@ const getMousePos = function (event, element) {
     };
 };
 
-module.exports = getMousePos;
+export default getMousePos;

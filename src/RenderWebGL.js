@@ -1,21 +1,23 @@
-const EventEmitter = require('events');
+import EventEmitter from 'events';
 
-const hull = require('@turbowarp/ancient-hull.js');
-const twgl = require('twgl.js');
+import hull from '@sailfish/ancient-hull.js';
+import twgl from 'twgl.js';
 
-const SVGRenderer = require('@sailfish/svg');
-const Skin = require('./Skin');
-const BitmapSkin = require('./BitmapSkin');
-const Drawable = require('./Drawable');
-const Rectangle = require('./Rectangle');
-const PenSkin = require('./PenSkin');
-const RenderConstants = require('./RenderConstants');
-const ShaderManager = require('./ShaderManager');
-const SVGSkin = require('./SVGSkin');
-const TextBubbleSkin = require('./TextBubbleSkin');
-const EffectTransform = require('./EffectTransform');
-const CanvasMeasurementProvider = require('./util/canvas-measurement-provider');
-const log = require('./util/log');
+import SVGRenderer from '@sailfish/svg';
+import Skin from './Skin';
+import BitmapSkin from './BitmapSkin';
+import Drawable from './Drawable';
+import Rectangle from './Rectangle';
+import PenSkin from './PenSkin';
+import RenderConstants from './RenderConstants';
+import ShaderManager from './ShaderManager';
+import SVGSkin from './SVGSkin';
+import TextBubbleSkin from './TextBubbleSkin';
+import EffectTransform from './EffectTransform';
+import CanvasMeasurementProvider from './util/canvas-measurement-provider';
+import TextWrapper from './util/text-wrapper';
+import rendererStyles from './renderer.css?inline';
+import log from './util/log';
 
 const __isTouchingDrawablesPoint = twgl.v3.create();
 const __candidatesBounds = new Rectangle();
@@ -90,21 +92,15 @@ const colorMatches = (a, b, offset) => (
  */
 const FENCE_WIDTH = 15;
 
-// Loading text wrapper takes a while because of some of its dependencies, so only do so when needed.
-let _TextWrapper;
-const lazilyLoadTextWrapper = () => {
-    if (!_TextWrapper) {
-        // eslint-disable-next-line global-require
-        _TextWrapper = require('./util/text-wrapper');
-    }
-    return _TextWrapper;
-};
+// @why 之前这里用 require 做懒加载（text-wrapper 依赖链重）。ESM 下 import 是静态提升的，
+// 懒加载交给打包器的代码分割或构建期优化，不再手写 require。
+const lazilyLoadTextWrapper = () => TextWrapper;
 
 let _stylesheet;
 const loadStyles = () => {
     if (!_stylesheet) {
         _stylesheet = document.createElement('style');
-        _stylesheet.textContent = require('./renderer.css.js');
+        _stylesheet.textContent = rendererStyles;
         _stylesheet.className = 'scratch-render-styles';
         document.head.appendChild(_stylesheet);
     }
@@ -2449,4 +2445,4 @@ RenderWebGL.UseGpuModes = {
  */
 RenderWebGL.powerPreference = 'default';
 
-module.exports = RenderWebGL;
+export default RenderWebGL;

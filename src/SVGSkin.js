@@ -1,8 +1,8 @@
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
 
-const Skin = require('./Skin');
-const {loadSvgString, serializeSvgToString} = require('@sailfish/svg');
-const ShaderManager = require('./ShaderManager');
+import Skin from './Skin';
+import {loadSvgString, serializeSvgToString} from '@sailfish/svg';
+import ShaderManager from './ShaderManager';
 
 /**
  * All scaled renderings of the SVG are stored in an array. The 1.0 scale of
@@ -243,4 +243,4 @@ class SVGSkin extends Skin {
 
 }
 
-module.exports = SVGSkin;
+export default SVGSkin;

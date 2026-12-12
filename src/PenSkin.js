@@ -1,9 +1,9 @@
-const twgl = require('twgl.js');
+import twgl from 'twgl.js';
 
-const RenderConstants = require('./RenderConstants');
-const Skin = require('./Skin');
+import RenderConstants from './RenderConstants';
+import Skin from './Skin';
 
-const ShaderManager = require('./ShaderManager');
+import ShaderManager from './ShaderManager';
 
 /**
  * Attributes to use when drawing with the pen
@@ -568,4 +568,4 @@ class PenSkin extends Skin {
     }
 }
 
-module.exports = PenSkin;
+export default PenSkin;
