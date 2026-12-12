@@ -63,10 +63,8 @@ class ShaderManager {
 
         const definesText = `${defines.join('\n')}\n`;
 
-        /* eslint-disable global-require */
-        const vsFullText = definesText + require('raw-loader!./shaders/sprite.vert');
-        const fsFullText = definesText + require('raw-loader!./shaders/sprite.frag');
-        /* eslint-enable global-require */
+        const vsFullText = definesText + require('./shaders/sprite.vert.js');
+        const fsFullText = definesText + require('./shaders/sprite.frag.js');
 
         let errorMessage = null;
         const onError = newError => {

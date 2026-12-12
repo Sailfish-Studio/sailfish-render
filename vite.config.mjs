@@ -1,10 +1,9 @@
 import {defineConfig} from 'vite';
-import {webpackInlineLoaderCompat} from './vite-plugins/webpack-loader-compat.mjs';
 
 // 库构建：CJS/ESM 源码打成 ESM + CJS 双格式，供不同消费方使用。
+// @constraint 源码内所有 webpack loader 已改为 Vite 原生写法或 JS 字符串镜像，
+// 不再需要 webpack-loader-compat 翻译层。
 export default defineConfig({
-    // @why 源码含 webpack inline loader，Rolldown 不认，需解析层翻译。
-    plugins: [webpackInlineLoaderCompat()],
     build: {
         lib: {
             entry: 'src/index.js',
@@ -12,8 +11,7 @@ export default defineConfig({
             fileName: (format) => 'render.' + (format === 'es' ? 'mjs' : 'cjs')
         },
         rollupOptions: {
-            // @why 依赖全部 external，交给消费方解析，避免重复实例与 webpack 专用 loader 被打包。
-            external: ["@sailfish/storage","@sailfish/svg","@turbowarp/ancient-hull.js","@turbowarp/nanolog","grapheme-breaker","ify-loader","linebreak","raw-loader","twgl.js"]
+            external: ["@sailfish/storage","@sailfish/svg","@turbowarp/ancient-hull.js","@turbowarp/nanolog","grapheme-breaker","linebreak","twgl.js"]
         }
     }
 });
